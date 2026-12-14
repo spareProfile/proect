@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Детективное бюро — каталог дел</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Шапка с меню -->
+  <header>
+    <a class="logo" href="index.html">🔍 Детективное бюро</a>
+    <nav><a href="index.html" class="active">Каталог дел</a><a href="case.html?id=1">Расследование</a><a href="club.html">Клуб детективов</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <!-- Красные нити -->
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        <line x1="2" y1="12" x2="50" y2="6"/><line x1="2" y1="12" x2="35" y2="90"/>
+        <line x1="50" y1="6" x2="98" y2="20"/><line x1="98" y1="20" x2="62" y2="92"/>
+        <line x1="3" y1="80" x2="97" y2="85"/><line x1="3" y1="80" x2="40" y2="20"/>
+        <line x1="97" y1="85" x2="65" y2="18"/>
+      </svg>
+      <div class="paper">
+        <span class="stamp">Секретно</span>
+        <h1>Стань детективом</h1>
+        <p>Изучи подозреваемых, улики и хронологию, а затем назови виновного.</p>
+        <a class="btn" href="#catalog">Открыть архив</a>
+      </div>
+    </section>
+
+    <section id="catalog">
+      <h2>Каталог дел</h2>
+      <div class="grid" id="cases"></div>
+    </section>
+
+    <section>
+      <h2>Как играть</h2>
+      <div class="grid">
+        <div class="card">1. Откройте дело из каталога.</div>
+        <div class="card">2. Сравните алиби с уликами и хронологией.</div>
+        <div class="card">3. Отправьте своё решение в форме.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Все дела и персонажи вымышлены. 2026</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

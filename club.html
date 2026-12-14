@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Клуб детективов</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Шапка с меню -->
+  <header>
+    <a class="logo" href="index.html">🔍 Детективное бюро</a>
+    <nav><a href="index.html">Каталог дел</a><a href="case.html?id=1">Расследование</a><a href="club.html" class="active">Клуб детективов</a></nav>
+  </header>
+
+  <main>
+    <section class="paper sheet">
+      <span class="stamp">Только для своих</span>
+      <h1>Клуб детективов</h1>
+      <p>Вступите в клуб, чтобы получать новые дела.</p>
+      <form id="clubForm">
+        <label>ФИО <input type="text" name="fio" required minlength="3"></label>
+        <label>E-mail <input type="email" name="email" required></label>
+        <label>Телефон
+          <input type="tel" name="phone" required pattern="\+7[0-9]{10}" placeholder="+79991234567" title="Формат: +7 и 10 цифр">
+        </label>
+        <label>Дата рождения <input type="date" name="birth" required></label>
+        <label>Пароль <input type="password" name="password" required minlength="6"></label>
+        <fieldset>
+          <legend>Ваш уровень</legend>
+          <label class="check"><input type="radio" name="level" value="Новичок" required> Новичок</label>
+          <label class="check"><input type="radio" name="level" value="Опытный"> Опытный</label>
+        </fieldset>
+        <label class="check"><input type="checkbox" name="news"> Получать новости</label>
+        <p class="error" id="error"></p>
+        <button class="btn" type="submit">Вступить</button>
+      </form>
+      <div class="result" id="result" hidden></div>
+    </section>
+
+    <section class="paper sheet">
+      <h3>Мои расследования</h3>
+      <ul id="history"></ul>
+      <button class="btn" id="clear">Очистить историю</button>
+    </section>
+  </main>
+
+  <footer>Все дела и персонажи вымышлены. 2026</footer>
+
+  <script src="js/club.js"></script>
+</body>
+</html>

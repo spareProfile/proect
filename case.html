@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Расследование — Детективное бюро</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Шапка с меню -->
+  <header>
+    <a class="logo" href="index.html">🔍 Детективное бюро</a>
+    <nav><a href="index.html">Каталог дел</a><a href="case.html?id=1" class="active">Расследование</a><a href="club.html">Клуб детективов</a></nav>
+  </header>
+
+  <main>
+    <div class="desk">
+      <!-- Боковая колонка: хронология -->
+      <aside class="paper sidebar">
+        <h3>📅 Хронология</h3>
+        <ul class="timeline" id="timeline"></ul>
+      </aside>
+
+      <!-- Доска расследования -->
+      <div class="board" id="board">
+        <svg id="strings"></svg>
+        <section class="paper case-file" id="caseFile">
+          <span class="stamp">Дело открыто</span>
+          <h1 id="title"></h1>
+          <p id="story"></p>
+        </section>
+        <section>
+          <h2>Подозреваемые</h2>
+          <div class="grid" id="suspects"></div>
+        </section>
+        <section>
+          <h2>Галерея улик</h2>
+          <div class="gallery" id="evidence"></div>
+        </section>
+      </div>
+    </div>
+
+    <section>
+      <div class="paper sheet">
+      <h3>Заключение детектива</h3>
+      <form id="solveForm">
+        <label>Имя детектива
+          <input type="text" name="detective" required minlength="2" maxlength="30">
+        </label>
+        <label>Кто виновен?
+          <select name="suspect" id="suspectSelect" required></select>
+        </label>
+        <label>Главная улика
+          <select name="clue" id="clueSelect" required></select>
+        </label>
+        <label><span>Уверенность: <output id="percent">50</output>%</span>
+          <input type="range" name="confidence" min="0" max="100" value="50">
+        </label>
+        <label>Объясните свой выбор
+          <textarea name="reason" rows="4" required minlength="15"></textarea>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="agree" required> Я проверил все улики
+        </label>
+        <p class="error" id="error"></p>
+        <button class="btn" type="submit">Отправить решение</button>
+      </form>
+      <div class="result" id="result" hidden></div>
+      </div>
+    </section>
+
+    <!-- Всплывающее окно для улики -->
+    <div class="modal" id="modal" hidden>
+      <div class="modal-box paper">
+        <div class="icon" id="modalIcon"></div>
+        <h3 id="modalName"></h3>
+        <p id="modalText"></p>
+        <button class="btn" id="closeModal">Закрыть</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>Все дела и персонажи вымышлены. 2026</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/case.js"></script>
+</body>
+</html>
